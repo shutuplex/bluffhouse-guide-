@@ -399,20 +399,83 @@ export const BOT_COMMANDS = [
     example: '/fav 189'
   },
 
-  // Minigames & Duels
+  // Minigames & Liar's Bar
   {
     category: 'Minigames & Duels',
-    command: '/duel',
-    params: '<@user>',
-    desc: 'Challenge another player to Russian Roulette with 5 tactical items and turn wagers.',
-    example: '/duel @Challenger'
+    command: '/gamestart',
+    params: '',
+    desc: "Open a Liar's Bar saloon table lobby in any group chat (2–4 players, 5 cards each). Aliases: /liarsbar, /bluff.",
+    example: '/gamestart'
+  },
+  {
+    category: 'Minigames & Duels',
+    command: '/liarsbar',
+    params: '',
+    desc: "Alias for /gamestart. Launch a multiplayer saloon table bluffing match with Russian Roulette.",
+    example: '/liarsbar'
+  },
+  {
+    category: 'Minigames & Duels',
+    command: '/join',
+    params: '',
+    desc: "Take an open seat at an active Liar's Bar saloon table (2–4 players). Alias: /barjoin.",
+    example: '/join'
+  },
+  {
+    category: 'Minigames & Duels',
+    command: '/begin',
+    params: '',
+    desc: "Host or chat administrator starts the seated Liar's Bar match.",
+    example: '/begin'
+  },
+  {
+    category: 'Minigames & Duels',
+    command: '/flee',
+    params: '',
+    desc: "Forfeit and abandon the Liar's Bar table, forfeiting a 50 Rune penalty to the match winner.",
+    example: '/flee'
+  },
+  {
+    category: 'Minigames & Duels',
+    command: '/endgame',
+    params: '',
+    desc: "Group administrator command to immediately force-terminate an active or stuck game table.",
+    example: '/endgame'
   },
   {
     category: 'Minigames & Duels',
     command: '/rduel',
-    params: '<@user>',
-    desc: 'Wager collected anime cards in a 3-round tactical card duel.',
-    example: '/rduel @Opponent'
+    params: '<amount> <chambers>',
+    desc: 'High-stakes Russian Roulette duel with Runes and customizable revolver chambers (1 to 6). Features multi-match concurrency.',
+    example: '/rduel 100 4'
+  },
+  {
+    category: 'Minigames & Duels',
+    command: '/duel',
+    params: '<@user> <amount>',
+    desc: 'Challenge another warrior to a Russian Roulette duel with 5 tactical items and Rune wagers. Powered by Duel System V2.',
+    example: '/duel @Challenger 200'
+  },
+  {
+    category: 'Weapons & Armory',
+    command: '/smelt',
+    params: '<weapon_id>',
+    desc: 'Smelt duplicate or surplus weapons into rare forging materials for advanced enhancements.',
+    example: '/smelt 05'
+  },
+  {
+    category: 'Weapons & Armory',
+    command: '/reroll',
+    params: '<weapon_id>',
+    desc: 'Reroll weapon scaling percentage modifiers and secondary attribute bonus rolls using smelting materials.',
+    example: '/reroll 02'
+  },
+  {
+    category: 'Gacha & Economy',
+    command: '/streak',
+    params: '',
+    desc: 'Inspect your active daily battle and login streak multipliers and claim streak milestones.',
+    example: '/streak'
   }
 ];
 
@@ -682,4 +745,144 @@ export const MYTHIC_PASSIVES = {
       anime: 'Blue Lock'
     }
   ]
+};
+
+
+export const LIARS_BAR_DATA = {
+  title: "Liar's Bar Saloon Bluffing Game",
+  command: '/gamestart',
+  aliases: ['/liarsbar', '/bluff'],
+  playerCount: '2 to 4 Players',
+  handSize: '5 Cards per player',
+  objective: 'Bluff opponents, spot fake claims, and survive lethal Russian Roulette rounds until you are the last player standing.',
+  stages: [
+    {
+      step: '01',
+      title: 'Table Value & Wild Jokers',
+      desc: 'The table card is established randomly as King (K), Queen (Q), or Ace (A). Jokers are wild cards and legally count as the declared table value.'
+    },
+    {
+      step: '02',
+      title: 'Play Cards (Honest or Bluff)',
+      desc: 'On your turn, place 1 to 3 cards face-down claiming they match the table rank. You can play legitimate matching cards or bluff with fake cards!'
+    },
+    {
+      step: '03',
+      title: 'Call Liar (The Accusation)',
+      desc: 'The next player can either play their own cards or hit 🛑 CALL LIAR if they suspect the previous player bluffed.'
+    },
+    {
+      step: '04',
+      title: 'The Revolver & Russian Roulette',
+      desc: 'If the player lied, the bluffer pulls the revolver trigger. If honest, the challenger pulls it! 1 out of 4 chambers is loaded with a live round (25% lethal probability).'
+    }
+  ],
+  russianRoulette: {
+    chambers: 4,
+    liveRounds: 1,
+    lethalOdds: '25% per trigger pull',
+    safeResult: 'Click (SAFE): Cylinder rotates, fresh 5-card hands dealt to surviving players, match continues.',
+    bangResult: '💥 BANG: Live round fires! The doomed player is eliminated from the saloon table.'
+  },
+  podiumRewards: [
+    { place: '1st (Champion)', reward: 'Collectible Character Card + 1 Character Voucher (or +150 Runes if daily 5-card win cap is reached)', highlight: true },
+    { place: '2nd (Runner-Up)', reward: '+50 Runes', highlight: false },
+    { place: '3rd Place', reward: '+25 Runes (in 3–4 player matches)', highlight: false },
+    { place: '4th Place', reward: 'Eliminated (0 Runes)', highlight: false }
+  ],
+  commands: [
+    { cmd: '/gamestart', desc: "Open a Liar's Bar table lobby in group chat (Aliases: /liarsbar, /bluff)", role: 'Host / Player' },
+    { cmd: '/join', desc: 'Take a seat at the saloon table (2–4 players, Alias: /barjoin)', role: 'Player' },
+    { cmd: '/begin', desc: 'Start the match once 2 to 4 players are seated', role: 'Host / Admin' },
+    { cmd: '/flee', desc: 'Forfeit and exit table, forfeiting a 50 Rune penalty to the match winner', role: 'Player' },
+    { cmd: '/endgame', desc: 'Force-terminate an active or abandoned table immediately', role: 'Group Admin' }
+  ]
+};
+
+export const DUEL_SYSTEM_V2_DATA = {
+  title: 'Duel System V2 & Concurrency Upgrades',
+  features: [
+    {
+      title: 'Multi-Match Concurrency',
+      desc: 'Groups can now host and run multiple PvP duels and roulette matches simultaneously without freezing bots or blocking interactive inline buttons.'
+    },
+    {
+      title: 'Self-Healing 🔄 Refresh',
+      desc: 'Built-in real-time refresh button automatically reconstructs and restores duel message states if Telegram network rate limits or drop-outs occur.'
+    },
+    {
+      title: 'Rapid-Tap Shield & Anti-Glitches',
+      desc: 'Dynamic debounce buffers block rapid double-tapping on trigger pulls and combat actions, preventing duplicate processing or unfair multi-strikes.'
+    },
+    {
+      title: '60-Second Auto-Expiry',
+      desc: 'Pending duel invitations, table seatings, and unanswered challenges auto-expire cleanly after 60 seconds to keep group chats tidy.'
+    }
+  ],
+  duelModes: [
+    {
+      name: 'Roulette Duels (/rduel)',
+      desc: 'Customizable high-stakes Russian Roulette wagering Runes. Players set custom chamber capacity (1 to 6 chambers).',
+      syntax: '/rduel <amount> <chambers>',
+      example: '/rduel 250 4'
+    },
+    {
+      name: 'Classic PvP Duels (/duel)',
+      desc: 'Turn-based shotgun combat wielding 5 tactical items (Magnifying Glass, Cigarette, Handcuffs, Beer, Hand Saw) and Rune bets.',
+      syntax: '/duel @user <amount>',
+      example: '/duel @Rival 500'
+    }
+  ]
+};
+
+export const WEAPON_SMELTING_DATA = {
+  title: 'Weapon Smelting & Rerolling Forge',
+  formula: 'DMG = (weapon_base + flat_ATK) × (1 + STR_mod% + DEX_mod%)',
+  desc: 'Smelt duplicate, under-tiered, or surplus armaments into rare forging materials to upgrade weapons beyond +10 or reroll secondary combat modifiers.',
+  materials: [
+    { name: 'Refined Steel', source: 'Common/Classic and Elite weapon smelting', use: 'Essential core smithing material' },
+    { name: 'Demigod Scraps', source: 'Elite and Boss weapon smelting', use: 'Unlocks +6 to +10 upgrade tiers and percentage scaling rerolls' },
+    { name: 'Dragon Scales', source: 'Boss tier weapon smelting and raid execution drops', use: 'Apex material for mythic weapon infusion' }
+  ],
+  salvageRates: [
+    { tier: 'Tier 1 (Classic)', yields: '5 Refined Steel + 50 Runes' },
+    { tier: 'Tier 2 (Elite)', yields: '15 Refined Steel + 3 Demigod Scraps + 200 Runes' },
+    { tier: 'Tier 3 (Boss)', yields: '35 Refined Steel + 10 Demigod Scraps + 2 Dragon Scales + 500 Runes' }
+  ],
+  commands: [
+    { cmd: '/smelt <weapon_id>', desc: 'Break down an unequipped weapon into materials and Runes' },
+    { cmd: '/reroll <weapon_id>', desc: 'Reroll secondary stat scaling percentages and bonus traits using Demigod Scraps' }
+  ]
+};
+
+export const COMBAT_BALANCE_DATA = {
+  synchronizedAttacks: {
+    title: 'Synchronized Raid & Boss Queues',
+    desc: 'Challenger encounters and World Raid Bosses now utilize atomic synchronized attack queues. Only the first registered strike on the final lethal tick secures the execution blow and rare drop credit.'
+  },
+  mythicCeilings: {
+    title: 'Mythic Character Stat Ceilings & Synergy',
+    desc: 'To preserve competitive PvP balance, Mythic characters feature specialized synergy bonuses and strict combat stat caps, preventing unmitigated one-shot damage stacks.'
+  },
+  eventEditions: {
+    title: 'Event Edition Characters',
+    desc: 'Special seasonal drops (e.g. Summer Edition, Halloween Edition, Winter Edition) showcase unique collector tags, exclusive visual foils, and distinct seasonal combat traits.'
+  }
+};
+
+export const ECONOMY_CURRENCIES_DATA = {
+  runes: {
+    name: 'Runes (formerly Shards)',
+    symbol: '🀄',
+    desc: 'The sovereign realm currency used for armory purchases, Smithy upgrades, Russian Roulette stakes, and Liar\'s Bar wagers.'
+  },
+  vouchers: {
+    name: 'Character Vouchers (Arena Vouchers)',
+    symbol: '🎫',
+    desc: 'High-tier tickets earned from winning Liar\'s Bar matches, Sunday Clan settlements, and card recycling (/melt). Used for the Wheel of Fortune (/spin).'
+  },
+  dailyLimits: {
+    cardWinCap: '5 Character Card wins per day maximum across Liar\'s Bar matches and Arena duels. Excess wins award +150 Runes compensation.',
+    dailyStreak: 'Maintain daily battle and login streaks (/streak) to multiply Rune rewards and unlock bonus voucher drops.'
+  }
 };

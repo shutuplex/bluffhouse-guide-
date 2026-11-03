@@ -26,6 +26,7 @@ export const CHARACTER_RARITIES = [
   'All Rarities',
   'Mythic',
   'Summer Edition',
+  'Halloween edition',
   'Legendary',
   'Rare',
   'Medium',

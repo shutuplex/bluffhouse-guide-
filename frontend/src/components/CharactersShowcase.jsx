@@ -10,6 +10,16 @@ const RARITY_STYLES = {
     stars: 5,
     border: 'border-purple-500/30 hover:border-purple-400/50'
   },
+  'Halloween edition': {
+    badge: 'border-orange-500/50 text-orange-200 bg-orange-500/15 shadow-[0_0_12px_rgba(249,115,22,0.25)]',
+    stars: 4,
+    border: 'border-orange-500/30 hover:border-orange-400/50'
+  },
+  'Halloween Edition': {
+    badge: 'border-orange-500/50 text-orange-200 bg-orange-500/15 shadow-[0_0_12px_rgba(249,115,22,0.25)]',
+    stars: 4,
+    border: 'border-orange-500/30 hover:border-orange-400/50'
+  },
   'Summer Edition': {
     badge: 'border-amber-400/50 text-amber-200 bg-amber-500/15 shadow-[0_0_12px_rgba(245,158,11,0.2)]',
     stars: 4,

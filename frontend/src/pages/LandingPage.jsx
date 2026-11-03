@@ -9,13 +9,14 @@ import CardDetailModal from '../components/ui/CardDetailModal';
 import CopyButton from '../components/CopyButton';
 
 const FEATURE_CARDS = [
-  { id: 'clans',      title: 'Clans & Covenants',              badge: 'Guilds',      desc: 'Form clans for 500 Shards, unlock guild-wide passive perks (Lv 1–10), and coordinate 3 daily strikes against weekly Titan bosses.', icon: Shield },
-  { id: 'rpg',        title: 'Site of Grace & Stat Builder',   badge: 'Character',   desc: 'Simulate Level 1–100 stat allocations, calculate crit %, damage mitigation, and Talisman Pouch synergies live.',     icon: Zap },
-  { id: 'weapons',    title: 'Smithy & Weapon Upgrades',       badge: 'Weapons',     desc: 'Browse Tier 1–3 weapon stats, calculate +0→+10 shard costs, and preview real-time scaling modifiers.',                icon: Sword },
-  { id: 'enemies',    title: 'Spawn Rates & Drop Tables',      badge: 'PvE Spawns',  desc: 'Encounter spawn probabilities across common, elite, and boss tiers with full reward and shard tables.',               icon: Skull },
-  { id: 'combat-sim', title: 'Combat System Guide',            badge: 'Combat',      desc: 'Tactical breakdown of all 5 combat actions, Guard Counters, Dodge Priority mechanics, and simultaneous PvP rules.',  icon: Shield },
-  { id: 'cards',      title: 'Anime Card Dex',                 badge: 'Gacha',       desc: 'Gacha summon probability rates, card rarities, and Legendary Talisman stat boosts across anime characters.',         icon: Sparkles },
-  { id: 'minigames',  title: 'Russian Roulette & Duels',       badge: 'Minigames',   desc: 'Master the 5 tactical items in /duel, wager cards in 3-round battles in /rduel, and earn Shards via trivia.',        icon: Dices },
+  { id: 'liarsbar',   title: "Liar's Bar Saloon",              badge: 'New Mode',    desc: '2–4 player bluffing table with Russian Roulette revolvers, dynamic card unlocks, and podium rune prizes.', icon: Dices },
+  { id: 'clans',      title: 'Clans & Covenants',              badge: 'Guilds',      desc: 'Form clans for 500 Runes, unlock guild-wide passive perks (Lv 1–10), and coordinate 3 daily strikes against weekly Titan bosses.', icon: Shield },
+  { id: 'rpg',        title: 'Site of Grace & Stat Builder',   badge: 'Character',   desc: 'Simulate Level 1–100 stat allocations (up to 110 max points), calculate crit %, damage mitigation, and Talisman synergies.',     icon: Zap },
+  { id: 'weapons',    title: 'Smithy & Weapon Upgrades',       badge: 'Weapons',     desc: 'Browse Tier 1–3 weapon stats, smelt scrap weapons (/smelt), reroll passive traits (/reroll), and preview hybrid damage scaling.',  icon: Sword },
+  { id: 'enemies',    title: 'Spawn Rates & Drop Tables',      badge: 'PvE Spawns',  desc: 'Encounter spawn probabilities across common, elite, and boss tiers with full reward and rune tables.',               icon: Skull },
+  { id: 'combat-sim', title: 'Combat System Guide',            badge: 'Combat',      desc: 'Tactical breakdown of all 5 combat actions, synchronized raid strike queues, Dodge Priority, and PvP fairness rules.',  icon: Shield },
+  { id: 'cards',      title: 'Anime Card Dex & Melting',       badge: 'Gacha',       desc: 'Gacha summon probability rates, card melting station (/melt), Arena Vouchers, Wheel of Fortune (/spin), and Mythic synergies.', icon: Sparkles },
+  { id: 'minigames',  title: 'Russian Roulette & Duels V2',    badge: 'Minigames',   desc: 'Multi-match concurrency, custom 1–6 chamber roulette (/rduel), self-healing refresh, and rapid-tap shields.',        icon: Dices },
 ];
 
 export default function LandingPage({ onNavigate }) {
@@ -60,8 +61,14 @@ export default function LandingPage({ onNavigate }) {
 
           <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1 sm:pt-2">
             <button
+              onClick={() => onNavigate('liarsbar')}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl sm:rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs sm:text-sm font-mono font-bold transition-all cursor-pointer active:scale-95 shadow-lg shadow-amber-500/10"
+            >
+              <Dices className="w-4 h-4 text-amber-300" /> Liar's Bar Saloon (New!)
+            </button>
+            <button
               onClick={() => onNavigate('cards')}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl sm:rounded-2xl glass-btn-primary text-xs sm:text-sm font-mono transition-all cursor-pointer active:scale-95"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl sm:rounded-2xl glass-btn text-xs sm:text-sm font-mono transition-all cursor-pointer active:scale-95"
             >
               <Sparkles className="w-4 h-4 text-white" /> View Characters ({CHARACTERS_DATA.length})
             </button>
@@ -171,7 +178,7 @@ export default function LandingPage({ onNavigate }) {
                 onClick={() => onNavigate('cards')}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl glass-badge border-white/20 text-xs font-mono text-white hover:bg-white/10 transition-all cursor-pointer"
               >
-                <span>View All 326 Anime Cards in Dex</span>
+                <span>View All 576 Anime Cards in Dex</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -230,7 +237,7 @@ export default function LandingPage({ onNavigate }) {
                 onClick={() => onNavigate('weapons')}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl glass-badge border-white/20 text-xs font-mono text-white hover:bg-white/10 transition-all cursor-pointer"
               >
-                <span>Browse All 47 Armaments in Smithy</span>
+                <span>Browse All 116 Armaments in Smithy</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -289,7 +296,7 @@ export default function LandingPage({ onNavigate }) {
                 onClick={() => onNavigate('enemies')}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl glass-badge border-white/20 text-xs font-mono text-white hover:bg-white/10 transition-all cursor-pointer"
               >
-                <span>View All 36 Encounters & Bosses</span>
+                <span>View All 55 Encounters & Bosses</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>

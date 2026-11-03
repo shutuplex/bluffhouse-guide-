@@ -1,9 +1,9 @@
-import { Sparkles, Star, Dices, RefreshCw, ShieldAlert, Ticket } from 'lucide-react';
+import { Sparkles, Star, Dices, RefreshCw, ShieldAlert, Ticket, Crown, Calendar, ShieldCheck } from 'lucide-react';
 import Callout from '../components/ui/Callout';
 import CharactersShowcase from '../components/CharactersShowcase';
 import CommandBadge, { InlineCode } from '../components/ui/CommandBadge';
 import CopyButton from '../components/CopyButton';
-import { WHEEL_OF_FORTUNE, MELTING_STATION } from '../data/gameData';
+import { WHEEL_OF_FORTUNE, MELTING_STATION, COMBAT_BALANCE_DATA } from '../data/gameData';
 
 const RARITY_META = {
   Classic:   { stars: 1, color: 'text-zinc-300' },
@@ -47,7 +47,7 @@ export default function CardDexPage() {
         </div>
         <h1 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">Anime Card Dex</h1>
         <p className="text-zinc-300 mt-2 text-xs sm:text-base max-w-2xl leading-relaxed">
-          Overview of summon probabilities, star rarities, and talisman bonuses across collectible anime characters.
+          Overview of summon probabilities, star rarities, Character Vouchers, and talisman bonuses across collectible anime characters.
         </p>
       </div>
 
@@ -120,7 +120,7 @@ export default function CardDexPage() {
               <span className="text-zinc-400 font-mono text-xs sm:text-sm">03.</span> Character Wheel of Fortune — <CommandBadge cmd="/spin" />
             </h2>
             <p className="text-xs text-zinc-300 font-mono mt-0.5">
-              Spend Arena Vouchers to pull guaranteed character cards and progressive duplicate refund shards.
+              Spend Character Vouchers to pull guaranteed character cards and progressive duplicate refund Runes.
             </p>
           </div>
           <span className="px-2.5 py-1 rounded-md bg-white/10 text-white font-mono text-xs font-semibold self-start sm:self-auto border border-white/15 flex items-center gap-1.5">
@@ -129,8 +129,8 @@ export default function CardDexPage() {
           </span>
         </div>
 
-        <Callout variant="note" title="Arena Vouchers Economy & Transparent Pull Rates">
-          The Wheel of Fortune operates exclusively on <strong>Arena Vouchers</strong>. Vouchers are earned through weekly <strong>Sunday Clan Glory settlements</strong> (up to 10 vouchers), recycling duplicate cards at the <strong>Melting Station</strong> (<InlineCode>/melt</InlineCode>), and special redeem codes.
+        <Callout variant="note" title="Character Vouchers Economy & Transparent Pull Rates">
+          The Wheel of Fortune operates exclusively on <strong>Character Vouchers</strong> (Arena Vouchers). Vouchers are earned through winning <strong>Liar's Bar matches</strong>, weekly <strong>Sunday Clan Glory settlements</strong> (up to 10 vouchers), recycling duplicate cards at the <strong>Melting Station</strong> (<InlineCode>/melt</InlineCode>), and special redeem codes.
         </Callout>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -198,10 +198,10 @@ export default function CardDexPage() {
           <div className="glass-card rounded-2xl p-5 border border-white/15 space-y-4 flex flex-col justify-between">
             <div className="space-y-1">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono uppercase tracking-wider text-zinc-300 font-semibold">Duplicate Card Shard Refunds</span>
+                <span className="text-xs font-mono uppercase tracking-wider text-zinc-300 font-semibold">Duplicate Card Rune Refunds</span>
                 <span className="text-[10px] font-mono text-emerald-400 font-semibold">Instant Compensation</span>
               </div>
-              <p className="text-xs text-zinc-400">Pulling already owned characters awards guaranteed bonus shards</p>
+              <p className="text-xs text-zinc-400">Pulling already owned characters awards guaranteed bonus Runes</p>
             </div>
 
             <div className="overflow-x-auto">
@@ -209,14 +209,16 @@ export default function CardDexPage() {
                 <thead>
                   <tr className="border-b border-white/10 bg-white/[0.02]">
                     <th className="text-left py-2.5 px-3 text-zinc-300 font-semibold">Duplicate Rarity</th>
-                    <th className="text-right py-2.5 px-3 text-zinc-300 font-semibold">Shard Payout</th>
+                    <th className="text-right py-2.5 px-3 text-zinc-300 font-semibold">Rune Payout</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/10">
                   {WHEEL_OF_FORTUNE.duplicateRefunds.map(ref => (
                     <tr key={ref.rarity} className="hover:bg-white/[0.03]">
                       <td className="py-2.5 px-3 font-semibold text-white">{ref.rarity}</td>
-                      <td className="py-2.5 px-3 text-right text-amber-300 font-bold font-mono">{ref.refund}</td>
+                      <td className="py-2.5 px-3 text-right text-amber-300 font-bold font-mono">
+                        {ref.refund.replace('Shards', 'Runes')}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -239,7 +241,7 @@ export default function CardDexPage() {
               <span className="text-zinc-400 font-mono text-xs sm:text-sm">04.</span> Character Card Melting Station — <CommandBadge cmd="/melt" />
             </h2>
             <p className="text-xs text-zinc-300 font-mono mt-0.5">
-              Recycle duplicate and surplus character cards into valuable Arena Vouchers for the Wheel of Fortune.
+              Recycle duplicate and surplus character cards into valuable Character Vouchers for the Wheel of Fortune.
             </p>
           </div>
           <span className="px-2.5 py-1 rounded-md bg-white/10 text-white font-mono text-xs font-semibold self-start sm:self-auto border border-white/15">
@@ -311,7 +313,7 @@ export default function CardDexPage() {
         </div>
       </section>
 
-      {/* Talismans & Abilities */}
+      {/* Talismans & Mythic Abilities */}
       <section className="space-y-4 pt-6 border-t border-white/10">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -401,6 +403,51 @@ export default function CardDexPage() {
               <p className="text-xs text-zinc-200 leading-relaxed">
                 <strong>100% of Scarlet Rot DoT ticks</strong> heal your character directly instead of draining HP (Active in PvP, PvE Hunts, and World Boss Raids).
               </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 06. Mythic & Event Edition Character Balance */}
+      <section className="space-y-4 pt-6 border-t border-white/10">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+              <span className="text-zinc-400 font-mono text-xs sm:text-sm">06.</span> Mythic & Event Edition Character Balance
+            </h2>
+            <p className="text-xs text-zinc-300 font-mono mt-0.5">
+              PvP fairness stat ceilings, synergy parameters, and seasonal event tags.
+            </p>
+          </div>
+          <span className="px-2.5 py-1 rounded-md bg-white/10 text-white font-mono text-xs font-semibold self-start sm:self-auto border border-white/15">
+            Competitive Balance
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="glass-card rounded-2xl p-5 border border-purple-500/30 space-y-3 bg-purple-500/[0.03]">
+            <div className="flex items-center gap-2">
+              <Crown className="w-4 h-4 text-purple-300" />
+              <h3 className="font-bold text-white text-sm">Mythic Synergies & Stat Ceilings</h3>
+            </div>
+            <p className="text-xs text-zinc-300 leading-relaxed">
+              {COMBAT_BALANCE_DATA.mythicCeilings.desc}
+            </p>
+            <div className="p-3 rounded-xl bg-black/40 border border-purple-500/20 text-xs font-mono text-purple-200">
+              ✓ 1 Mythic Active Limit · Hardcapped stat multipliers · No double-trigger stacking
+            </div>
+          </div>
+
+          <div className="glass-card rounded-2xl p-5 border border-amber-500/30 space-y-3 bg-amber-500/[0.03]">
+            <div className="flex items-center gap-2">
+              <Calendar className="w-4 h-4 text-amber-300" />
+              <h3 className="font-bold text-white text-sm">Event Edition Characters</h3>
+            </div>
+            <p className="text-xs text-zinc-300 leading-relaxed">
+              {COMBAT_BALANCE_DATA.eventEditions.desc}
+            </p>
+            <div className="p-3 rounded-xl bg-black/40 border border-amber-500/20 text-xs font-mono text-amber-200">
+              🏷️ Summer Edition · 🎃 Halloween Edition · ❄️ Winter Edition · Foil badges in /collection
             </div>
           </div>
         </div>

@@ -42,6 +42,8 @@ export default function SearchModal({ isOpen, onClose, onNavigate }) {
   };
 
   const quickLinks = [
+    { label: "Liar's Bar Saloon (/liarsbar)", page: 'liarsbar' },
+    { label: 'Duels V2 & Roulette (/rduel)', page: 'minigames' },
     { label: 'Clans & Covenants', page: 'clans' },
     { label: 'Stat Builder', page: 'rpg' },
     { label: 'Weapon Upgrade Simulator', page: 'weapons' },

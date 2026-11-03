@@ -9,10 +9,11 @@ import BestiaryPage from './pages/BestiaryPage';
 import CombatSimulatorPage from './pages/CombatSimulatorPage';
 import CardDexPage from './pages/CardDexPage';
 import MiniGamesPage from './pages/MiniGamesPage';
+import LiarsBarPage from './pages/LiarsBarPage';
 import CommandsPage from './pages/CommandsPage';
 import ClansPage from './pages/ClansPage';
 
-const PAGES = ['overview', 'rpg', 'weapons', 'enemies', 'combat-sim', 'cards', 'clans', 'minigames', 'commands'];
+const PAGES = ['overview', 'rpg', 'weapons', 'enemies', 'combat-sim', 'cards', 'clans', 'minigames', 'liarsbar', 'commands'];
 
 export default function App() {
   const [activePage, setActivePage] = useState('overview');
@@ -93,7 +94,8 @@ export default function App() {
           {activePage === 'combat-sim'  && <CombatSimulatorPage />}
           {activePage === 'cards'       && <CardDexPage />}
           {activePage === 'clans'       && <ClansPage onNavigate={handleNavigate} />}
-          {activePage === 'minigames'   && <MiniGamesPage />}
+          {activePage === 'minigames'   && <MiniGamesPage onNavigate={handleNavigate} />}
+          {activePage === 'liarsbar'    && <LiarsBarPage onNavigate={handleNavigate} />}
           {activePage === 'commands'    && <CommandsPage />}
         </main>
       </div>

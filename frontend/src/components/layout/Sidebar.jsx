@@ -29,7 +29,7 @@ const NAV_SECTIONS = [
     label: 'Weapons & Smithy',
     page: 'weapons',
     items: [
-      { label: 'Weapons Armory (47)', page: 'weapons', highlight: true },
+      { label: 'Weapons Armory (116)', page: 'weapons', highlight: true },
       { label: 'Weapon Tiers', page: 'weapons' },
       { label: 'Daily Shop — /wshop', page: 'weapons' },
       { label: 'Smithy Upgrades — /upgrade', page: 'weapons' },
@@ -53,19 +53,20 @@ const NAV_SECTIONS = [
     label: 'Encounters & Drops',
     page: 'enemies',
     items: [
-      { label: 'Bestiary Showcase (36)', page: 'enemies', highlight: true },
+      { label: 'Bestiary Showcase (55)', page: 'enemies', highlight: true },
       { label: 'Spawn Rates', page: 'enemies' },
       { label: 'Drop Rewards', page: 'enemies' },
     ]
   },
   {
     id: 'minigames',
-    label: 'Minigames & Duels',
-    page: 'minigames',
+    label: "Minigames & Liar's Bar",
+    page: 'liarsbar',
     items: [
-      { label: 'Russian Roulette — /duel', page: 'minigames' },
-      { label: 'Roulette Items', page: 'minigames' },
-      { label: 'Character Duels — /rduel', page: 'minigames' },
+      { label: "Liar's Bar Saloon (/liarsbar)", page: 'liarsbar', highlight: true },
+      { label: 'Duels V2 & Roulette (/rduel)', page: 'minigames' },
+      { label: 'Custom Chambers & Rapid Shield', page: 'minigames' },
+      { label: 'Tactical Roulette Items', page: 'minigames' },
       { label: 'Trivia Rankings', page: 'minigames' },
     ]
   },
@@ -74,7 +75,7 @@ const NAV_SECTIONS = [
     label: 'Anime Card Dex',
     page: 'cards',
     items: [
-      { label: 'Characters Showcase (326)', page: 'cards', highlight: true },
+      { label: 'Characters Showcase (576)', page: 'cards', highlight: true },
       { label: 'Gacha System', page: 'cards' },
       { label: 'Legendary Talismans', page: 'cards' },
     ]
@@ -102,8 +103,9 @@ const NAV_SECTIONS = [
 ];
 
 function SidebarSection({ section, activePage, onNavigate, onClose, defaultOpen }) {
-  const [open, setOpen] = useState(defaultOpen || activePage === section.page);
-  const isPageActive = activePage === section.page;
+  const hasActiveItem = activePage === section.page || section.items.some(i => i.page === activePage);
+  const [open, setOpen] = useState(defaultOpen || hasActiveItem);
+  const isPageActive = activePage === section.page || hasActiveItem;
 
   const handleParentClick = () => {
     setOpen(o => !o);
@@ -135,19 +137,24 @@ function SidebarSection({ section, activePage, onNavigate, onClose, defaultOpen 
 
       {open && (
         <div className="ml-2.5 pl-2.5 border-l border-white/10 mt-0.5 mb-1 space-y-0.5">
-          {section.items.map((item) => (
-            <button
-              key={item.label}
-              onClick={() => handleItemClick(item.page)}
-              className={`w-full text-left px-2 py-1.5 rounded-lg text-xs transition-all cursor-pointer ${
-                item.highlight
-                  ? 'text-white font-semibold hover:bg-white/10'
-                  : 'text-zinc-300 hover:text-white hover:bg-white/[0.06]'
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
+          {section.items.map((item) => {
+            const isItemActive = activePage === item.page;
+            return (
+              <button
+                key={item.label}
+                onClick={() => handleItemClick(item.page)}
+                className={`w-full text-left px-2 py-1.5 rounded-lg text-xs transition-all cursor-pointer ${
+                  isItemActive
+                    ? 'text-white font-bold bg-white/12 border border-white/15'
+                    : item.highlight
+                    ? 'text-white font-semibold hover:bg-white/10'
+                    : 'text-zinc-300 hover:text-white hover:bg-white/[0.06]'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
         </div>
       )}
     </div>
