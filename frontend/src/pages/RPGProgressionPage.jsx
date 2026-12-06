@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
 import { FlameKindling, RotateCcw, Shield, Award, Sparkles, Gift, Users } from 'lucide-react';
 import CopyButton from '../components/CopyButton';
-import { STAT_INFO, TITLES_PROGRESSION } from '../data/gameData';
+import { STAT_INFO, TITLES_PROGRESSION, MYTHIC_PASSIVES } from '../data/gameData';
 import Callout from '../components/ui/Callout';
 import CommandBadge, { InlineCode } from '../components/ui/CommandBadge';
 import StatCalculator from '../components/tools/StatCalculator';
 
 const STATS = [
-  { key: 'HP',  formula: 'Total HP = 100 + (HP_points × 10)',         example: '20 HP invested → 300 Total HP pool' },
-  { key: 'STR', formula: 'Damage += STR × weapon_STR_scaling',         example: '15 STR with 0.6 scaling → +9 Attack DMG' },
-  { key: 'DEX', formula: 'Crit % = 0.05 + DEX × 0.0035  (capped 60%)', example: '50 DEX → 22.5% critical hit rate' },
-  { key: 'SPD', formula: 'Flee % = 0.50 + (Player_SPD − Enemy_SPD) × 0.015', example: '10 SPD advantage → 65% escape chance' },
-  { key: 'DEF', formula: 'Mitigation = DEF / (DEF + 80)',              example: '40 DEF → 33.3% damage reduction' },
+  { key: 'HP',  formula: 'Max HP = 1,000 + (HP Points × 12) + Talisman HP',         example: '70 HP invested + Mythic → 1,890 Total Combat HP' },
+  { key: 'STR', formula: 'Weapon STR Scaling + up to 25% DEF Shred + 20% Heavy Poise', example: 'Crushes high-DEF tanks & resists stagger while charging' },
+  { key: 'DEX', formula: 'Crit % = 5% + DEX × 0.35% (max 60%) + Accuracy vs. Dodge',   example: '50 DEX → 22.5% Crit + offsets enemy active/passive dodge' },
+  { key: 'SPD', formula: '50/50 Coin Toss on Ties · Active ≤ 65% · Passive ≤ 25%',      example: 'No coin-flip dominance; dodge caps prevent endless stalling' },
+  { key: 'DEF', formula: 'Phys = DEF/(DEF+80) · −25% Status Proc · −30% Bleed/DoT',    example: 'High-DEF tanks resist Bleed chunks and Rot/Poison ticks' },
 ];
 
 export default function RPGProgressionPage() {
@@ -171,11 +171,11 @@ export default function RPGProgressionPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/10">
-                <tr className="hover:bg-white/[0.04] transition-colors"><td className="px-5 py-4 text-white font-bold">HP</td><td className="px-5 py-4 text-zinc-300">100 Base HP pool</td><td className="px-5 py-4 text-zinc-300 hidden sm:table-cell">+10 HP per invested point</td><td className="px-5 py-4 text-right text-zinc-400">None</td></tr>
-                <tr className="hover:bg-white/[0.04] transition-colors"><td className="px-5 py-4 text-white font-bold">STR</td><td className="px-5 py-4 text-zinc-300">Multiplies weapon STR scaling</td><td className="px-5 py-4 text-zinc-300 hidden sm:table-cell">Weapon STR scaling multiplier</td><td className="px-5 py-4 text-right text-zinc-400">None</td></tr>
-                <tr className="hover:bg-white/[0.04] transition-colors"><td className="px-5 py-4 text-white font-bold">DEX</td><td className="px-5 py-4 text-zinc-300">5.0% Base Critical Strike chance</td><td className="px-5 py-4 text-zinc-300 hidden sm:table-cell">+0.35% Crit Rate per point</td><td className="px-5 py-4 text-right text-white font-semibold">60.0% Max</td></tr>
-                <tr className="hover:bg-white/[0.04] transition-colors"><td className="px-5 py-4 text-white font-bold">SPD</td><td className="px-5 py-4 text-zinc-300">Turn initiative & evasion odds</td><td className="px-5 py-4 text-zinc-300 hidden sm:table-cell">+1.5% Flee chance per point</td><td className="px-5 py-4 text-right text-zinc-400">None</td></tr>
-                <tr className="hover:bg-white/[0.04] transition-colors"><td className="px-5 py-4 text-white font-bold">DEF</td><td className="px-5 py-4 text-zinc-300">Hyperbolic damage mitigation</td><td className="px-5 py-4 text-zinc-300 hidden sm:table-cell">DEF / (DEF + 80) formula</td><td className="px-5 py-4 text-right text-white font-semibold">~80% Softcap</td></tr>
+                <tr className="hover:bg-white/[0.04] transition-colors"><td className="px-5 py-4 text-white font-bold">HP</td><td className="px-5 py-4 text-zinc-300">Dynamic 1,000 Base Combat HP</td><td className="px-5 py-4 text-zinc-300 hidden sm:table-cell">+12 HP per point + Talisman HP</td><td className="px-5 py-4 text-right text-emerald-300 font-semibold">1,800–2,200+ HP</td></tr>
+                <tr className="hover:bg-white/[0.04] transition-colors"><td className="px-5 py-4 text-white font-bold">STR</td><td className="px-5 py-4 text-zinc-300">Armor Shredding &amp; Heavy Poise</td><td className="px-5 py-4 text-zinc-300 hidden sm:table-cell">Weapon STR scaling + up to 25% DEF shred</td><td className="px-5 py-4 text-right text-amber-300 font-semibold">20% Charge Poise</td></tr>
+                <tr className="hover:bg-white/[0.04] transition-colors"><td className="px-5 py-4 text-white font-bold">DEX</td><td className="px-5 py-4 text-zinc-300">5.0% Base Crit + Accuracy</td><td className="px-5 py-4 text-zinc-300 hidden sm:table-cell">+0.35% Crit/pt + counters enemy Dodge</td><td className="px-5 py-4 text-right text-white font-semibold">60.0% Max Crit</td></tr>
+                <tr className="hover:bg-white/[0.04] transition-colors"><td className="px-5 py-4 text-white font-bold">SPD</td><td className="px-5 py-4 text-zinc-300">Fair Initiative (50/50 on Ties)</td><td className="px-5 py-4 text-zinc-300 hidden sm:table-cell">Active &amp; Passive Dodge scaling</td><td className="px-5 py-4 text-right text-sky-300 font-semibold">65% Act / 25% Pas</td></tr>
+                <tr className="hover:bg-white/[0.04] transition-colors"><td className="px-5 py-4 text-white font-bold">DEF</td><td className="px-5 py-4 text-zinc-300">Phys Mitigation &amp; Status Resist</td><td className="px-5 py-4 text-zinc-300 hidden sm:table-cell">DEF/(DEF+80) · −25% Proc · −30% DoT</td><td className="px-5 py-4 text-right text-indigo-300 font-semibold">30% DoT Resist</td></tr>
               </tbody>
             </table>
           </div>
@@ -252,29 +252,26 @@ export default function RPGProgressionPage() {
           </div>
 
           <p className="text-xs text-zinc-300 leading-relaxed">
-            Mythic abilities are labeled with inline badges across <code className="text-white font-mono bg-white/10 px-1 py-0.5 rounded text-xs">/collection</code>, <code className="text-white font-mono bg-white/10 px-1 py-0.5 rounded text-xs">/shop</code>, <code className="text-white font-mono bg-white/10 px-1 py-0.5 rounded text-xs">/talismans</code>, <code className="text-white font-mono bg-white/10 px-1 py-0.5 rounded text-xs">@bot</code> inline search, and <code className="text-white font-mono bg-white/10 px-1 py-0.5 rounded text-xs">/rdm</code>.
+            Mythic passives are standardized across PvP duels, Colosseum, PvE Hunts, and World Boss Raids, with physical fallbacks for non-status builds. Labeled with inline badges across <code className="text-white font-mono bg-white/10 px-1 py-0.5 rounded text-xs">/collection</code>, <code className="text-white font-mono bg-white/10 px-1 py-0.5 rounded text-xs">/shop</code>, <code className="text-white font-mono bg-white/10 px-1 py-0.5 rounded text-xs">/talismans</code>, <code className="text-white font-mono bg-white/10 px-1 py-0.5 rounded text-xs">@bot</code> inline search, and <code className="text-white font-mono bg-white/10 px-1 py-0.5 rounded text-xs">/rdm</code>.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <div className="glass-badge rounded-xl p-4 border-purple-500/30 space-y-2 bg-black/40">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-purple-300">✦ Lord of Blood's Exultation</span>
-                <span className="text-[10px] font-mono text-zinc-400">Card #289 · Changsu OH</span>
+            {MYTHIC_PASSIVES.passives.map(p => (
+              <div key={p.ability} className="glass-badge rounded-xl p-4 border-purple-500/30 space-y-2 bg-black/40">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-mono font-bold text-purple-300">✦ {p.ability}</span>
+                  <span className="text-[10px] font-mono text-zinc-400">
+                    {p.id !== '—' ? `Card #${p.id} · ${p.character}` : p.character}
+                  </span>
+                </div>
+                <p className="text-xs text-zinc-200 leading-relaxed">{p.effect}</p>
+                {p.fallback && (
+                  <p className="text-[11px] font-mono text-emerald-300/90 bg-emerald-500/10 border border-emerald-500/20 rounded-lg px-2.5 py-1.5 leading-relaxed">
+                    {p.fallback}
+                  </p>
+                )}
               </div>
-              <p className="text-xs text-zinc-200 leading-relaxed">
-                Landing a Blood Loss hit triggers <strong>+20% ATK damage</strong> on your next 3 strikes (Active in PvP Arena, PvE Hunts, and World Boss Raids).
-              </p>
-            </div>
-
-            <div className="glass-badge rounded-xl p-4 border-purple-500/30 space-y-2 bg-black/40">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-purple-300">✦ Vampiric Rot</span>
-                <span className="text-[10px] font-mono text-zinc-400">Card #189 · Bunny Iglesias</span>
-              </div>
-              <p className="text-xs text-zinc-200 leading-relaxed">
-                <strong>100% of Scarlet Rot DoT ticks</strong> heal your character directly instead of suffering attrition (Active in PvP Arena, PvE Hunts, and World Boss Raids).
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>

@@ -10,29 +10,29 @@ export const STAT_INFO = {
   HP: {
     name: 'Health Points',
     abbr: 'HP',
-    base: 100,
-    perPoint: 10,
-    desc: 'Determines maximum hit points in combat. Base 100 + 10 per allocated point.'
+    base: 1000,
+    perPoint: 12,
+    desc: 'Dynamic Combat HP Pool: Max HP = 1,000 + (HP Points × 12) + Talisman HP. Builds genuine tank survivability (1,800–2,200+ HP) to survive burst combos.'
   },
   STR: {
     name: 'Strength',
     abbr: 'STR',
-    desc: 'Boosts Strength-scaling heavy weapons and strike attack damage.'
+    desc: 'Armor Shredding & Poise: Scales weapon damage, bypasses up to 25% of target DEF, and grants Hyper-Armor Poise (up to 20% incoming damage reduction) while charging heavy attacks.'
   },
   DEX: {
     name: 'Dexterity',
     abbr: 'DEX',
-    desc: 'Increases critical strike chance (0.05 + DEX * 0.0035, max 60%) and Dexterity weapon scaling.'
+    desc: 'Accuracy vs. Evasion: Scales weapon damage and Crit Chance (5% + DEX × 0.35%, max 60%), while adding Accuracy to offset and counter enemy active and passive dodge rates.'
   },
   SPD: {
     name: 'Speed',
     abbr: 'SPD',
-    desc: 'Determines combat turn initiative, passive dodge chances, and escape flee probability in PvE.'
+    desc: 'Fair Initiative & Dodge Caps: Speed ties are resolved by a 50/50 fair coin toss. Active Dodge is capped at 65% (down from 90%) and Passive Dodge is capped at 25% (down from 40%).'
   },
   DEF: {
     name: 'Defense',
     abbr: 'DEF',
-    desc: 'Mitigates incoming physical damage via hyperbolic scaling: DEF / (DEF + 80).'
+    desc: 'Status Resistance & Mitigation: Mitigates physical hits via DEF / (DEF + 80), reduces status proc chance by up to 25%, and reduces Bleed chunk & Rot/Poison tick damage by up to 30%.'
   }
 };
 
@@ -732,17 +732,48 @@ export const MYTHIC_PASSIVES = {
   passives: [
     {
       id: '289',
+      key: 'lord_of_blood',
       character: 'Changsu OH',
       ability: "Lord of Blood's Exultation",
-      effect: 'Landing a Blood Loss hit triggers +20% ATK damage on your next 3 strikes (PvP, PvE Hunts, World Boss Raids).',
+      effect: 'Fixed 2-turn duration decrement across all modes (no longer infinite in Colosseum).',
+      fallback: 'Physical Fallback: Crits with non-bleed weapons deal +10% raw physical bonus damage.',
       anime: 'Lookism'
     },
     {
+      id: '—',
+      key: 'absolute_motivation',
+      character: 'Frost / Crit Mythic',
+      ability: 'Absolute Motivation',
+      effect: 'Added a 1-turn Thaw Cooldown / Immunity, preventing infinite chain-freeze stun locks.',
+      fallback: 'Physical Fallback: Grants +0.20 to Critical Hit Damage Multiplier with non-frost weapons.',
+      anime: 'Rebalanced Core'
+    },
+    {
+      id: '343',
+      key: 'determination',
+      character: 'Isagi Yoichi',
+      ability: 'Determination',
+      effect: 'Synchronized to +1.25x ATK/DEF and +1.15x SPD when HP falls below 40% across all game modes.',
+      fallback: 'Universal Trigger: Applies consistently in PvP duels, Colosseum, PvE Hunts, and World Boss Raids.',
+      anime: 'Blue Lock'
+    },
+    {
       id: '189',
+      key: 'vampiric_rot',
       character: 'Bunny Iglesias',
       ability: 'Vampiric Rot',
-      effect: '100% of Scarlet Rot DoT ticks heal your character directly (PvP, PvE Hunts, World Boss Raids).',
+      effect: 'Synchronized 35% Scarlet Rot DoT siphon healing in all duel modes.',
+      fallback: 'Physical Fallback: Crits with non-rot weapons siphon 12% of damage dealt back as HP.',
       anime: 'Blue Lock'
+    },
+    {
+      id: '372',
+      key: 'iron_bastion',
+      character: 'Zack Lee',
+      ability: 'Iron Bastion',
+      effect: 'Damage cap absorbs incoming strikes exceeding 40% of Max HP per hit, reflecting 15% mitigated damage (capped at 60 True DMG) back to the attacker.',
+      fallback: 'Anti-Burst Shield: Protects against one-shot burst combos and punishes heavy strikers.',
+      anime: 'Lookism'
     }
   ]
 };

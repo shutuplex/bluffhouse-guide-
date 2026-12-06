@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ExternalLink, Shield, Heart, Gift, Film, Sparkles } from 'lucide-react';
 import CopyButton from '../CopyButton';
+import { MYTHIC_PASSIVES } from '../../data/gameData';
 
 export default function CardDetailModal({ isOpen, onClose, item, type }) {
   const [videoError, setVideoError] = useState(false);
@@ -380,23 +381,25 @@ export default function CardDetailModal({ isOpen, onClose, item, type }) {
                           </span>
                         </div>
 
-                        {item.id === '289' && (
-                          <div className="p-2.5 rounded-lg bg-black/40 border border-purple-500/30 space-y-1">
-                            <div className="text-xs font-bold text-purple-300">✦ Lord of Blood's Exultation</div>
-                            <p className="text-[11px] text-zinc-300 leading-relaxed">
-                              Landing a Blood Loss hit triggers +20% ATK damage on your next 3 strikes (PvP, PvE Hunts, World Boss Raids).
-                            </p>
-                          </div>
-                        )}
-
-                        {item.id === '189' && (
-                          <div className="p-2.5 rounded-lg bg-black/40 border border-purple-500/30 space-y-1">
-                            <div className="text-xs font-bold text-purple-300">✦ Vampiric Rot</div>
-                            <p className="text-[11px] text-zinc-300 leading-relaxed">
-                              100% of Scarlet Rot DoT ticks heal your character directly (PvP, PvE Hunts, World Boss Raids).
-                            </p>
-                          </div>
-                        )}
+                        {(() => {
+                          const matchedPassive = MYTHIC_PASSIVES.passives.find(
+                            p => (item.mythic_passive && p.key === item.mythic_passive) || (p.id !== '—' && p.id === item.id)
+                          );
+                          if (!matchedPassive) return null;
+                          return (
+                            <div className="p-2.5 rounded-lg bg-black/40 border border-purple-500/30 space-y-1.5">
+                              <div className="text-xs font-bold text-purple-300">✦ {matchedPassive.ability}</div>
+                              <p className="text-[11px] text-zinc-300 leading-relaxed">
+                                {matchedPassive.effect}
+                              </p>
+                              {matchedPassive.fallback && (
+                                <p className="text-[10px] text-emerald-300/90 leading-relaxed">
+                                  {matchedPassive.fallback}
+                                </p>
+                              )}
+                            </div>
+                          );
+                        })()}
 
                         <p className="text-[11px] text-zinc-400 leading-relaxed">
                           Equipping this card expands your total health by 50 HP. Only 1 active Mythic may be equipped at a time (auto-swaps in-place).

@@ -5,11 +5,11 @@ import { TITLES_PROGRESSION, ANIME_CARDS_DATABASE } from '../../data/gameData';
 const STAT_KEYS = ['HP', 'STR', 'DEX', 'SPD', 'DEF'];
 
 const STAT_META = {
-  HP:  { icon: Heart,  label: 'HP Pool',   desc: '+10 Max HP per point' },
-  STR: { icon: Sword,  label: 'Strength',  desc: 'Scales weapon damage' },
-  DEX: { icon: Eye,    label: 'Dexterity', desc: 'Increases crit chance' },
-  SPD: { icon: Wind,   label: 'Speed',     desc: 'Initiative & evasion' },
-  DEF: { icon: Shield, label: 'Defense',   desc: 'Damage mitigation' },
+  HP:  { icon: Heart,  label: 'HP Pool',   desc: '+12 Max HP per point (1,000 Base)' },
+  STR: { icon: Sword,  label: 'Strength',  desc: 'Damage + up to 25% DEF shred & 20% Poise' },
+  DEX: { icon: Eye,    label: 'Dexterity', desc: 'Crit % + Accuracy vs. enemy Dodge' },
+  SPD: { icon: Wind,   label: 'Speed',     desc: '50/50 ties · 65% Active / 25% Passive cap' },
+  DEF: { icon: Shield, label: 'Defense',   desc: 'Armor + 25% Status Resist / 30% DoT reduction' },
 };
 
 const LEGENDARY_CARDS = ANIME_CARDS_DATABASE
@@ -72,7 +72,7 @@ export default function StatCalculator() {
   }, [equippedTalismans]);
 
   // Final computed stats
-  const finalHP  = 100 + (stats.HP * 10) + talismanBonuses.HP;
+  const finalHP  = 1000 + (stats.HP * 12) + talismanBonuses.HP;
   const finalSTR = stats.STR + talismanBonuses.STR;
   const finalDEX = stats.DEX + talismanBonuses.DEX;
   const finalSPD = stats.SPD + talismanBonuses.SPD;
@@ -243,7 +243,7 @@ export default function StatCalculator() {
       {/* Derived Combat Parameters */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
-          { label: 'Maximum Health', val: finalHP, unit: 'HP', desc: '100 Base + invested' },
+          { label: 'Maximum Health', val: finalHP.toLocaleString(), unit: 'HP', desc: '1,000 + (HP × 12) + Talisman' },
           { label: 'Critical Strike', val: `${(critChance * 100).toFixed(1)}%`, unit: 'Chance', desc: '5% Base + DEX (cap 60%)' },
           { label: 'Damage Mitigation', val: `${(mitigation * 100).toFixed(1)}%`, unit: 'Armor', desc: 'DEF / (DEF + 80)' },
           { label: 'Speed Advantage', val: finalSPD, unit: 'SPD', desc: 'Initiative & evasion' },

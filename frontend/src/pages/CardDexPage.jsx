@@ -3,7 +3,7 @@ import Callout from '../components/ui/Callout';
 import CharactersShowcase from '../components/CharactersShowcase';
 import CommandBadge, { InlineCode } from '../components/ui/CommandBadge';
 import CopyButton from '../components/CopyButton';
-import { WHEEL_OF_FORTUNE, MELTING_STATION, COMBAT_BALANCE_DATA } from '../data/gameData';
+import { WHEEL_OF_FORTUNE, MELTING_STATION, COMBAT_BALANCE_DATA, MYTHIC_PASSIVES } from '../data/gameData';
 
 const RARITY_META = {
   Classic:   { stars: 1, color: 'text-zinc-300' },
@@ -381,29 +381,26 @@ export default function CardDexPage() {
           </div>
 
           <p className="text-xs text-zinc-300 leading-relaxed font-mono">
-            Mythic abilities are labeled with universal inline badges visible across <strong className="text-white">/collection</strong>, <strong className="text-white">/shop</strong>, <strong className="text-white">/talismans</strong>, <strong className="text-white">@bot</strong> inline query search, and <strong className="text-white">/rdm</strong>.
+            Mythic passives are standardized across PvP duels, Colosseum, PvE Hunts, and World Boss Raids, with new physical fallbacks for non-status builds. Labeled with universal inline badges visible across <strong className="text-white">/collection</strong>, <strong className="text-white">/shop</strong>, <strong className="text-white">/talismans</strong>, <strong className="text-white">@bot</strong> inline query search, and <strong className="text-white">/rdm</strong>.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <div className="glass-badge rounded-xl p-4 border-purple-500/30 space-y-2 bg-black/50">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-purple-300">✦ Lord of Blood's Exultation</span>
-                <span className="text-[10px] font-mono text-zinc-400">Card #289 · Changsu OH</span>
+            {MYTHIC_PASSIVES.passives.map(p => (
+              <div key={p.ability} className="glass-badge rounded-xl p-4 border-purple-500/30 space-y-2 bg-black/50">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-mono font-bold text-purple-300">✦ {p.ability}</span>
+                  <span className="text-[10px] font-mono text-zinc-400">
+                    {p.id !== '—' ? `Card #${p.id} · ${p.character}` : p.character}
+                  </span>
+                </div>
+                <p className="text-xs text-zinc-200 leading-relaxed">{p.effect}</p>
+                {p.fallback && (
+                  <p className="text-[11px] font-mono text-emerald-300/90 bg-emerald-500/10 border border-emerald-500/20 rounded-lg px-2.5 py-1.5 leading-relaxed">
+                    {p.fallback}
+                  </p>
+                )}
               </div>
-              <p className="text-xs text-zinc-200 leading-relaxed">
-                Landing a Blood Loss hit triggers <strong>+20% ATK damage</strong> on your next 3 strikes (Active in PvP, PvE Hunts, and World Boss Raids).
-              </p>
-            </div>
-
-            <div className="glass-badge rounded-xl p-4 border-purple-500/30 space-y-2 bg-black/50">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-purple-300">✦ Vampiric Rot</span>
-                <span className="text-[10px] font-mono text-zinc-400">Card #189 · Bunny Iglesias</span>
-              </div>
-              <p className="text-xs text-zinc-200 leading-relaxed">
-                <strong>100% of Scarlet Rot DoT ticks</strong> heal your character directly instead of draining HP (Active in PvP, PvE Hunts, and World Boss Raids).
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
