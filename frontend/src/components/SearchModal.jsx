@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, X, Sword, Sparkles, Terminal, ChevronRight, Skull } from 'lucide-react';
+import { Search, X, Sword, Sparkles, Terminal, ChevronRight, Skull, Snowflake } from 'lucide-react';
 import { WEAPONS_DATABASE, ANIME_CARDS_DATABASE, BOT_COMMANDS, ALL_ENEMIES } from '../data/gameData';
 
-export default function SearchModal({ isOpen, onClose, onNavigate }) {
+export default function SearchModal({ isOpen, onClose, onNavigate, snowEnabled = true }) {
   const [query, setQuery] = useState('');
   const inputRef = useRef(null);
 
@@ -58,12 +58,18 @@ export default function SearchModal({ isOpen, onClose, onNavigate }) {
       onClick={onClose}
     >
       <div
-        className="glass-modal w-full max-w-xl rounded-3xl overflow-hidden animate-float-up border border-white/20 shadow-2xl"
+        className={`glass-modal w-full max-w-xl rounded-3xl overflow-hidden animate-float-up border border-white/20 shadow-2xl ${
+          snowEnabled ? 'snow-input-bar' : ''
+        }`}
         onClick={e => e.stopPropagation()}
       >
         {/* Search Input */}
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-white/10">
-          <Search className="w-5 h-5 text-zinc-300 flex-shrink-0" />
+        <div className={`flex items-center gap-3 px-5 py-4 border-b border-white/10 relative ${snowEnabled ? 'bg-sky-950/15' : ''}`}>
+          {snowEnabled ? (
+            <Snowflake className="w-4 h-4 text-sky-200 flex-shrink-0 animate-pulse" />
+          ) : (
+            <Search className="w-5 h-5 text-zinc-300 flex-shrink-0" />
+          )}
           <input
             ref={inputRef}
             type="text"

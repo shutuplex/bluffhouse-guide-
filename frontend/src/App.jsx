@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import Sidebar from './components/layout/Sidebar';
 import SearchModal from './components/SearchModal';
+import SnowOverlay from './components/ui/SnowOverlay';
 import LandingPage from './pages/LandingPage';
 import RPGProgressionPage from './pages/RPGProgressionPage';
 import WeaponsDatabasePage from './pages/WeaponsDatabasePage';
@@ -19,6 +20,7 @@ export default function App() {
   const [activePage, setActivePage] = useState('overview');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [snowEnabled, setSnowEnabled] = useState(true);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -58,6 +60,9 @@ export default function App() {
         <div className="ambient-blob-indigo" />
       </div>
 
+      {/* Winter Snowfall Overlay */}
+      <SnowOverlay enabled={snowEnabled} />
+
       {/* Glass Navbar */}
       <Navbar
         activePage={activePage}
@@ -65,6 +70,8 @@ export default function App() {
         onOpenSearch={() => setIsSearchOpen(true)}
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
+        snowEnabled={snowEnabled}
+        onToggleSnow={() => setSnowEnabled(v => !v)}
       />
 
       {/* Body: Sidebar + Content */}
@@ -105,6 +112,7 @@ export default function App() {
         isOpen={isSearchOpen}
         onClose={() => setIsSearchOpen(false)}
         onNavigate={handleNavigate}
+        snowEnabled={snowEnabled}
       />
     </div>
   );

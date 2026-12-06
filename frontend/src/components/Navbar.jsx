@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Search, Menu, X, Send, ChevronDown, Dices, Flame, Sparkles } from 'lucide-react';
+import { Search, Menu, X, Send, ChevronDown, Dices, Flame, Sparkles, Snowflake } from 'lucide-react';
 
 const mainNavLinks = [
   { id: 'overview',    label: 'Overview' },
@@ -11,7 +11,7 @@ const mainNavLinks = [
   { id: 'clans',       label: 'Clans' },
 ];
 
-export default function Navbar({ activePage, setActivePage, onOpenSearch, sidebarOpen, setSidebarOpen }) {
+export default function Navbar({ activePage, setActivePage, onOpenSearch, sidebarOpen, setSidebarOpen, snowEnabled, onToggleSnow }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -150,11 +150,26 @@ export default function Navbar({ activePage, setActivePage, onOpenSearch, sideba
           </button>
         </nav>
 
-        {/* Right: Search + Telegram Button */}
+        {/* Right: Snow Toggle + Search + Telegram Button */}
         <div className="flex items-center gap-1.5 sm:gap-2.5">
           <button
+            onClick={onToggleSnow}
+            className={`p-2 rounded-xl border text-xs transition-all cursor-pointer active:scale-95 ${
+              snowEnabled
+                ? 'bg-sky-400/15 border-sky-300/35 text-sky-200 shadow-[0_0_12px_rgba(125,211,252,0.2)]'
+                : 'glass-badge border-white/15 text-zinc-400 hover:text-white'
+            }`}
+            title={snowEnabled ? 'Disable UI Snow' : 'Enable UI Snow'}
+            aria-label={snowEnabled ? 'Disable UI Snow' : 'Enable UI Snow'}
+          >
+            <Snowflake className={`w-3.5 h-3.5 ${snowEnabled ? 'animate-pulse text-sky-200' : ''}`} />
+          </button>
+
+          <button
             onClick={onOpenSearch}
-            className="flex items-center gap-2 p-2 sm:px-3.5 sm:py-1.5 rounded-xl glass-badge border border-white/15 text-zinc-200 hover:text-white text-xs font-mono transition-all cursor-pointer active:scale-95"
+            className={`flex items-center gap-2 p-2 sm:px-3.5 sm:py-1.5 rounded-xl glass-badge border border-white/15 text-zinc-200 hover:text-white text-xs font-mono transition-all cursor-pointer active:scale-95 ${
+              snowEnabled ? 'snow-input-bar' : ''
+            }`}
             aria-label="Search docs"
           >
             <Search className="w-3.5 h-3.5 text-zinc-300" />
